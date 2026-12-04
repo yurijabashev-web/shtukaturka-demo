@@ -16,7 +16,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%274%27 y=%274%27 width=%2712%27 height=%2724%27 fill=%27%231d3557%27/%3E%3Crect x=%2716%27 y=%274%27 width=%2712%27 height=%2724%27 fill=%27%23b8452d%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%274%27 y=%274%27 width=%2712%27 height=%2724%27 fill=%27%232b2825%27/%3E%3Crect x=%2716%27 y=%274%27 width=%2712%27 height=%2724%27 fill=%27%23b04f16%27/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/wixmadefordisplay-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/golostext-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
@@ -27,21 +27,21 @@
 <style>
   /* ---- тема: шесть цветов, два шрифта ------------------------------------ */
   .v-page {
-    --v-canvas: #f4ead8; --v-surface: #fbf5ea;
-    --v-ink: #14263f; --v-ink-soft: #56627a;
-    --v-accent: #b8452d; --v-accent-ink: #fff3ec;
+    --v-canvas: #f2eee6; --v-surface: #fbf9f4;
+    --v-ink: #1c1a17; --v-ink-soft: #6b665d;
+    --v-accent: #b04f16; --v-accent-ink: #fff4ea;
     --v-font-display: "Wix Madefor Display", "Segoe UI", system-ui, sans-serif;
     --v-font-text: "Golos Text", "Segoe UI", system-ui, sans-serif;
-    --v-shadow-color: 20 38 63;
+    --v-shadow-color: 28 26 23;
     --v-radius: 8px;
-    --dark: #1d3557;
-    --line: rgb(125 132 145 / .7);
+    --dark: #2b2825;
+    --line: rgb(146 140 130 / .7);
     --bar: 3.5rem;
     --dx: 42%; --dxv: 42vw;
     --hx: 42%; --hxv: 42vw; --hxn: 42;
   }
   /* тёмная сторона «Было»: свои чернила и цвет, оба переопределяем */
-  .dark { --v-ink: #f4ead8; --v-ink-soft: #b8c2d1; --v-surface: #2a4468; color: var(--v-ink); background: var(--dark); }
+  .dark { --v-ink: #f1ece3; --v-ink-soft: #b3aca0; --v-surface: #37332e; color: var(--v-ink); background: var(--dark); }
   .v-page .v-display { font-weight: 700; }
   .v-page .v-label { font-weight: 500; }
   .v-page .v-btn { font-size: var(--v-t-base); }
@@ -84,20 +84,20 @@
   /* три fixed-элемента на одной координате --dx: линия смешивается с фоном (difference),
      подписи «Было / Стало» с явными цветами под свою сторону, точки прогресса кликабельные якоря */
   .chrome__line, .chrome__labels, .chrome__ticks { position: fixed; top: 0; left: var(--dx); z-index: 30; }
-  .chrome__line { top: var(--bar); height: calc(100svh - var(--bar)); width: 1px; margin-left: -0.5px; background: #8d9099; mix-blend-mode: difference; pointer-events: none; }
+  .chrome__line { top: var(--bar); height: calc(100svh - var(--bar)); width: 1px; margin-left: -0.5px; background: #928c82; mix-blend-mode: difference; pointer-events: none; }
   .chrome__labels { top: calc(var(--bar) + .9rem); transform: translateX(-50%); display: flex; gap: 1.6rem; white-space: nowrap; pointer-events: none;
     font-size: var(--v-t-xs); font-weight: 600; letter-spacing: var(--v-track-wide); text-transform: uppercase; transition: opacity .3s var(--v-ease-out); }
   .chrome__labels span { width: 4.2rem; }
-  .chrome__labels span:first-child { text-align: right; color: #f4ead8; text-shadow: 0 1px 3px rgb(0 0 0 / .45); }
-  .chrome__labels span:last-child { color: #14263f; }
+  .chrome__labels span:first-child { text-align: right; color: #f1ece3; text-shadow: 0 1px 3px rgb(0 0 0 / .45); }
+  .chrome__labels span:last-child { color: #1c1a17; }
   .chrome__ticks { top: calc(var(--bar) + 2.5rem); transform: translateX(-50%); display: flex; flex-direction: column; gap: 0; transition: opacity .3s var(--v-ease-out); }
   .chrome__ticks a { position: relative; display: block; width: 24px; height: 22px; }
-  .chrome__ticks a::before { content: ""; position: absolute; left: 9px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: rgb(125 132 145 / .55); box-shadow: 0 0 0 2px rgb(244 234 216 / .35);
+  .chrome__ticks a::before { content: ""; position: absolute; left: 9px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: rgb(146 140 130 / .55); box-shadow: 0 0 0 2px rgb(242 238 230 / .35);
     transition: background-color .3s var(--v-ease-out), transform .3s var(--v-ease-out); }
   .chrome__ticks a.is-on::before { background: var(--v-accent); }
   .chrome__ticks a.is-now::before { transform: scale(1.35); }
   .chrome__ticks a::after { content: attr(data-t); position: absolute; left: 1.6rem; top: 50%; transform: translateY(-50%) translateX(-4px); white-space: nowrap;
-    font-size: var(--v-t-xs); font-weight: 600; letter-spacing: var(--v-track-wide); text-transform: uppercase; color: #14263f;
+    font-size: var(--v-t-xs); font-weight: 600; letter-spacing: var(--v-track-wide); text-transform: uppercase; color: #1c1a17;
     opacity: 0; transition: opacity .16s var(--v-ease-out), transform .16s var(--v-ease-out); pointer-events: none; }
   .chrome__ticks a:focus-visible::after { opacity: 1; transform: translateY(-50%); }
   @media (hover: hover) and (pointer: fine) { .chrome__ticks a:hover::after { opacity: 1; transform: translateY(-50%); } }
@@ -121,14 +121,14 @@
   .hero__after img, .hero__before img { width: 100%; height: 100%; object-fit: cover; }
   .hero__before { clip-path: inset(0 calc(100% - var(--hx)) 0 0); }
   .hero__before::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: linear-gradient(to top, rgb(29 53 87 / .78) 0%, rgb(29 53 87 / .42) 30%, rgb(29 53 87 / .38) 100%); }
+    background: linear-gradient(to top, rgb(43 40 37 / .78) 0%, rgb(43 40 37 / .42) 30%, rgb(43 40 37 / .38) 100%); }
   /* подпись на полосе «было»: мелко, светлыми чернилами, гаснет, пока полоса сужается с 28% до 18%, к 12% её точно нет.
      Селектор с запасом специфичности: движок пишет opacity: 1 на детей [data-v-in-self] */
   .hero .hero__before .hero__was { position: absolute; z-index: 2; left: var(--v-gutter); bottom: clamp(2.5rem, 8vh, 4.5rem); max-width: 22ch;
-    font-size: var(--v-t-sm); font-weight: 500; letter-spacing: .01em; color: #f4ead8; text-shadow: 0 1px 3px rgb(0 0 0 / .45);
+    font-size: var(--v-t-sm); font-weight: 500; letter-spacing: .01em; color: #f1ece3; text-shadow: 0 1px 3px rgb(0 0 0 / .45);
     opacity: clamp(0, calc((var(--hxn) - 18) / 10), 1); }
   /* скрим-колонка под оффером: только светлая часть и только по высоте текста, верх и низ фото чистые */
-  .hero__scrim { --s: 244 234 216; background: linear-gradient(to right, transparent 32%, rgb(var(--s) / .56) 45%, rgb(var(--s) / .62) 100%);
+  .hero__scrim { --s: 242 238 230; background: linear-gradient(to right, transparent 32%, rgb(var(--s) / .56) 45%, rgb(var(--s) / .62) 100%);
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%); }
   /* оффер начинается правее делителя (47% при p = 0) и стоит на месте, когда делитель уезжает влево */
@@ -169,8 +169,8 @@
   .pair__fig--wide { aspect-ratio: 16 / 10; }
   .pair__fig--box { aspect-ratio: 4 / 5; }
   .pair__fig img { width: 100%; height: 100%; object-fit: cover; }
-  .pair__fig figcaption { position: absolute; left: var(--v-4); right: var(--v-4); bottom: var(--v-4); z-index: 1; font-size: var(--v-t-sm); letter-spacing: .01em; color: #f4ead8; text-shadow: 0 1px 2px rgb(0 0 0 / .5); }
-  .pair__fig::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40%; background: linear-gradient(to top, rgb(20 38 63 / .72), transparent); pointer-events: none; }
+  .pair__fig figcaption { position: absolute; left: var(--v-4); right: var(--v-4); bottom: var(--v-4); z-index: 1; font-size: var(--v-t-sm); letter-spacing: .01em; color: #f1ece3; text-shadow: 0 1px 2px rgb(0 0 0 / .5); }
+  .pair__fig::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40%; background: linear-gradient(to top, rgb(28 26 23 / .72), transparent); pointer-events: none; }
   .pair__big { font-family: var(--v-font-display); font-weight: 700; font-size: clamp(6rem, 16vw, 15rem); line-height: .85; letter-spacing: -.05em;
     color: color-mix(in oklab, var(--v-ink) 12%, transparent); margin-bottom: calc(var(--v-5) * -1); user-select: none; }
   .rows { display: flex; flex-direction: column; }
@@ -201,8 +201,8 @@
   /* ---- цены: слева кухня «до» на всю высоту (липнет), справа цены и сроки -- */
   .prices__photo { position: sticky; top: 0; width: 100%; height: 100svh; overflow: hidden; }
   .prices__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .prices__photo::after { content: ""; position: absolute; inset: 0; background: rgb(29 53 87 / .28); }
-  .prices__scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to top, rgb(29 53 87 / .92) 0%, rgb(29 53 87 / .6) 34%, transparent 62%); }
+  .prices__photo::after { content: ""; position: absolute; inset: 0; background: rgb(43 40 37 / .28); }
+  .prices__scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to top, rgb(43 40 37 / .92) 0%, rgb(43 40 37 / .6) 34%, transparent 62%); }
   .prices__copy { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; margin-left: auto; max-width: 38rem; padding: 0 calc(var(--v-gutter) + 2.5rem) clamp(3rem, 11vh, 7rem) var(--v-gutter); display: flex; flex-direction: column; gap: var(--v-4); }
   .prices__copy .v-body { color: var(--v-ink-soft); }
   @media (max-width: 860px) {
@@ -217,12 +217,12 @@
   .fin__after::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc((1 - var(--q)) * 50%); width: 1px; background: var(--line); z-index: 4; }
   .fin__img { position: absolute; inset: 0; }
   .fin__img img { width: 100%; height: 100%; object-fit: cover; }
-  .fin__before .fin__img::after { content: ""; position: absolute; inset: 0; background: rgb(29 53 87 / .5); }
+  .fin__before .fin__img::after { content: ""; position: absolute; inset: 0; background: rgb(43 40 37 / .5); }
   .fin__scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-  .fin__before .fin__scrim { background: linear-gradient(to top, rgb(29 53 87 / .9) 0%, rgb(29 53 87 / .55) 34%, transparent 64%); }
+  .fin__before .fin__scrim { background: linear-gradient(to top, rgb(43 40 37 / .9) 0%, rgb(43 40 37 / .55) 34%, transparent 64%); }
   .fin__after .fin__scrim { width: 100vw; transform: translateX(calc((1 - var(--q)) * 50vw));
-    background: linear-gradient(to right, rgb(244 234 216 / .96) 0%, rgb(244 234 216 / .86) 30%, rgb(244 234 216 / .45) 55%, transparent 80%),
-                linear-gradient(to top, rgb(244 234 216 / .9) 0%, rgb(244 234 216 / .4) 24%, transparent 48%); }
+    background: linear-gradient(to right, rgb(242 238 230 / .96) 0%, rgb(242 238 230 / .86) 30%, rgb(242 238 230 / .45) 55%, transparent 80%),
+                linear-gradient(to top, rgb(242 238 230 / .9) 0%, rgb(242 238 230 / .4) 24%, transparent 48%); }
   .fin__copy { position: absolute; z-index: 3; left: var(--v-gutter); bottom: clamp(6rem, 16vh, 10rem); max-width: min(34rem, 40vw); }
   .fin__after .fin__copy { left: 0; padding-left: var(--v-gutter); width: min(40rem, 46vw); max-width: none; transform: translateX(calc((1 - var(--q)) * 50vw)); }
   .fin__copy .v-lede { margin-top: var(--v-4); max-width: 30ch; }
@@ -243,8 +243,8 @@
     .fin__after { clip-path: inset(calc((1 - var(--q)) * 50%) 0 0 0); }
     .fin__after::before { top: calc((1 - var(--q)) * 50%); left: 0; right: 0; bottom: auto; width: auto; height: 1px; }
     .fin__before .fin__img { inset: 0 0 auto 0; height: 60%; }
-    .fin__before .fin__scrim { background: linear-gradient(to bottom, rgb(29 53 87 / .9) 0%, rgb(29 53 87 / .6) 36%, transparent 66%); }
-    .fin__after .fin__scrim { width: auto; transform: none; background: linear-gradient(to top, rgb(244 234 216 / .97) 0%, rgb(244 234 216 / .8) 40%, rgb(244 234 216 / .25) 70%, transparent 100%); }
+    .fin__before .fin__scrim { background: linear-gradient(to bottom, rgb(43 40 37 / .9) 0%, rgb(43 40 37 / .6) 36%, transparent 66%); }
+    .fin__after .fin__scrim { width: auto; transform: none; background: linear-gradient(to top, rgb(242 238 230 / .97) 0%, rgb(242 238 230 / .8) 40%, rgb(242 238 230 / .25) 70%, transparent 100%); }
     .fin__copy { left: var(--v-gutter); right: var(--v-gutter); max-width: none; bottom: auto; top: calc(var(--bar) + 1.25rem); }
     .fin__after .fin__copy { top: auto; bottom: 5rem; left: var(--v-gutter); width: auto; padding-left: 0; transform: none; }
     .fin__copy .v-lede { margin-top: var(--v-3); font-size: var(--v-t-base); }
